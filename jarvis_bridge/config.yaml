@@ -1,5 +1,5 @@
 name: JARVIS Bridge
-version: "0.2.0"
+version: "0.2.1"
 slug: jarvis_bridge
 description: Secure, read-only Home Assistant bridge for JARVIS
 url: https://github.com/matthewmccomas-png/jarvis-ha-bridge
