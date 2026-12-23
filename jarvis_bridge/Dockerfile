@@ -1,11 +1,9 @@
-ARG BUILD_FROM
-FROM ${BUILD_FROM}
 
-RUN apk add --no-cache python3
+FROM python:3.12-alpine
+
+WORKDIR /app
 
 COPY run.sh /run.sh
-COPY server.py /server.py
-
-RUN chmod a+x /run.sh
+RUN chmod +x /run.sh
 
 CMD ["/run.sh"]
