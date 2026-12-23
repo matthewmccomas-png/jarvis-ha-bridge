@@ -14,5 +14,7 @@ hassio_role: default
 map:
   - type: addon_config
     read_only: false
+  - type: homeassistant_config
+    read only: true
 options: {}
 schema: {}
