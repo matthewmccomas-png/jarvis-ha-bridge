@@ -4,6 +4,7 @@ import time
 import urllib.request
 import urllib.error
 from intelligence import JarvisIntelligence
+from memory import initialize, save_observations
 HA_URL = "http://supervisor/core/api"
 TOKEN = os.environ.get("SUPERVISOR_TOKEN", "")
 
@@ -22,6 +23,7 @@ def get_entities():
     with urllib.request.urlopen(request, timeout=15) as response:
         return json.load(response)
 intelligence = JarvisIntelligence()
+initialize()
 print("JARVIS Bridge v0.1.0 starting", flush=True)
 
 while True:
@@ -29,7 +31,8 @@ while True:
         entities = get_entities()
         domains = {}
         analysis = intelligence.analyze(entities)
-
+        if analysis["observations"]:
+            save_observations (analysis["observations"])
         if analysis["changes_detected"] > 0:
            print(
                f"JARVIS INTELLIGENCE | "
