@@ -16,7 +16,5 @@ map:
     read_only: false
   - type: homeassistant_config
     read only: true
-  -type: data
-   read_only: false
 options: {}
 schema: {}
