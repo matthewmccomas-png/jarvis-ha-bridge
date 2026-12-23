@@ -2,7 +2,7 @@
 FROM python:3.12-alpine
 
 WORKDIR /app
-
+COPY server.py /server.py
 COPY run.sh /run.sh
 RUN chmod +x /run.sh
 
