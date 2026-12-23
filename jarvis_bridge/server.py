@@ -31,7 +31,8 @@ while True:
         entities = get_entities()
         domains = {}
         analysis = intelligence.analyze(entities)
-
+        if analysis["observations"]:
+            save_observations (analysis["observations"])
         if analysis["changes_detected"] > 0:
            print(
                f"JARVIS INTELLIGENCE | "
