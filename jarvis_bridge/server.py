@@ -4,6 +4,7 @@ import time
 import urllib.request
 import urllib.error
 from intelligence import JarvisIntelligence
+from memory import JarvisMemory
 HA_URL = "http://supervisor/core/api"
 TOKEN = os.environ.get("SUPERVISOR_TOKEN", "")
 
@@ -22,6 +23,7 @@ def get_entities():
     with urllib.request.urlopen(request, timeout=15) as response:
         return json.load(response)
 intelligence = JarvisIntelligence()
+memory = JarvisMemory()
 print("JARVIS Bridge v0.1.0 starting", flush=True)
 
 while True:
